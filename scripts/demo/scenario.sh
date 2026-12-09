@@ -35,10 +35,10 @@ start() {  # start <branch>
 finish() {  # finish <branch> <title> <expected-outcome>
   local branch=$1 title=$2 expected=$3
   git add -A
-  git commit -q -m "$title"
+  git commit -q -m "$title" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   git push -q -f -u origin "$branch"
   local body
-  body=$(printf '**Scenario branch:** `%s`\n\n**Expected:** %s\n\nSee docs/scenarios.md.' "$branch" "$expected")
+  body=$(printf '**Scenario branch:** `%s`\n\n**Expected:** %s\n\nSee docs/scenarios.md.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)' "$branch" "$expected")
   if (( OPEN_PR )) && gh auth status >/dev/null 2>&1; then
     if gh pr view "$branch" --repo "$REPO" >/dev/null 2>&1; then
       echo "PR for $branch already exists: $(gh pr view "$branch" --repo "$REPO" --json url -q .url)"
@@ -51,8 +51,10 @@ finish() {  # finish <branch> <title> <expected-outcome>
 }
 
 trivial() {  # trivial <branch> : independent change, never conflicts
+  # Fixed text, appended: deterministic, yet a re-run of a scenario whose
+  # file already landed on dev still produces a non-empty diff.
   mkdir -p docs/scratch
-  echo "Change from $1 at $(date -u +%FT%TZ)" > "docs/scratch/$1.md"
+  echo "Change from $1" >> "docs/scratch/$1.md"
 }
 
 mark_fail()  { echo "$1" > "ci/fail/$1"; }
