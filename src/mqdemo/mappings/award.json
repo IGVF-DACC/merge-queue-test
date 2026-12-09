@@ -1,0 +1,15 @@
+{
+    "hash": "95c9ccc49853646bc009af55578503ed",
+    "index_name": "award_95c9ccc4",
+    "item_type": "award",
+    "mapping": {
+        "properties": {
+            "number": {
+                "type": "keyword"
+            },
+            "title": {
+                "type": "text"
+            }
+        }
+    }
+}

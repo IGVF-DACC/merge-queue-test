@@ -1,0 +1,33 @@
+{
+    "hash": "2f7851b67066224e81202a941d72d605",
+    "index_name": "sample_2f7851b6",
+    "item_type": "sample",
+    "mapping": {
+        "properties": {
+            "accession": {
+                "type": "keyword"
+            },
+            "description": {
+                "type": "text"
+            },
+            "embedded": {
+                "properties": {
+                    "award": {
+                        "properties": {
+                            "title": {
+                                "type": "text"
+                            }
+                        }
+                    },
+                    "lab": {
+                        "properties": {
+                            "name": {
+                                "type": "keyword"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

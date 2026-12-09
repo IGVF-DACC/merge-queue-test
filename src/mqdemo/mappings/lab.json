@@ -1,0 +1,15 @@
+{
+    "hash": "617a2d728d0fb8746fa767e8a845e83f",
+    "index_name": "lab_617a2d72",
+    "item_type": "lab",
+    "mapping": {
+        "properties": {
+            "institute": {
+                "type": "keyword"
+            },
+            "name": {
+                "type": "keyword"
+            }
+        }
+    }
+}

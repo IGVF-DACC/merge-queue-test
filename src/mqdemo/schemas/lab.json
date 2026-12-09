@@ -1,0 +1,7 @@
+{
+    "properties": {
+        "institute": "keyword",
+        "name": "keyword"
+    },
+    "embedded": []
+}

@@ -1,0 +1,10 @@
+{
+    "properties": {
+        "accession": "keyword",
+        "description": "text"
+    },
+    "embedded": [
+        "award.title",
+        "lab.name"
+    ]
+}
