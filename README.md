@@ -1,4 +1,4 @@
-# merge-queue-test
+# merge-queue-test (s8-base)
 Repo for testing merge queue (edited by s7-a and s7-b)
 
 A sandbox that copies igvfd's `dev` workflow so we can try a GitHub merge queue before
