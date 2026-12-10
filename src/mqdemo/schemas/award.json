@@ -1,7 +1,8 @@
 {
     "properties": {
         "number": "keyword",
-        "title": "text"
+        "title": "text",
+        "pi": "keyword"
     },
     "embedded": []
 }
