@@ -1,6 +1,6 @@
 {
-    "hash": "fb0dab1845ac94f88003f4f115aadba0",
-    "index_name": "sample_fb0dab18",
+    "hash": "d4d93908226d6768f4c3a0787f4d9be5",
+    "index_name": "sample_d4d93908",
     "item_type": "sample",
     "mapping": {
         "properties": {
@@ -9,6 +9,9 @@
             },
             "description": {
                 "type": "text"
+            },
+            "organism": {
+                "type": "keyword"
             },
             "embedded": {
                 "properties": {
