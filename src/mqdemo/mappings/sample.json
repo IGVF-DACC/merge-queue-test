@@ -1,6 +1,6 @@
 {
-    "hash": "b34e10b8ca6fd01689026ed6e6b81149",
-    "index_name": "sample_b34e10b8",
+    "hash": "85417378126616585ba881bc82e9d7fb",
+    "index_name": "sample_85417378",
     "item_type": "sample",
     "mapping": {
         "properties": {
@@ -18,7 +18,7 @@
                     "award": {
                         "properties": {
                             "pi": {
-                                "type": "keyword"
+                                "type": "text"
                             },
                             "title": {
                                 "type": "text"
