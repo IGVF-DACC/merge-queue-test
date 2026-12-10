@@ -149,6 +149,12 @@ m2() {
   start m2-b; json_edit src/mqdemo/schemas/sample.json "d['embedded'] = sorted(d['embedded'] + ['lab.institute'])"; regen
   finish m2-b "M2: embed lab.institute in sample" "Textually clean with m2-a but sample.json is stale in the combination -> check-mappings fails in queue -> ejected."
 }
+m2neg() {  # M2 again on other fields, for phase P2-nomap (check-mappings NOT required)
+  start m2neg-a; json_edit src/mqdemo/schemas/award.json "d['properties']['pi'] = 'text'"; regen
+  finish m2neg-a "M2-neg: change award.pi type" "Lands."
+  start m2neg-b; json_edit src/mqdemo/schemas/sample.json "d['embedded'] = sorted(d['embedded'] + ['award.pi'])"; regen
+  finish m2neg-b "M2-neg: embed award.pi in sample" "With check-mappings not required, the stale sample.json lands on dev; the dev push then fails check-mappings."
+}
 m3() {
   start m3-a; json_edit src/mqdemo/schemas/award.json "d['properties']['pi'] = 'keyword'"; regen
   finish m3-a "M3: add award.pi" "Lands."
@@ -166,7 +172,7 @@ s10() {
   finish s10-b "S10: bump version to 0.1.0" "Conflicts with s10-a ahead in the queue -> removed."
 }
 
-ALL="s0 s1 s2 s2b s3 s4 s5 s6 s7 s8 m1 m2 m3 s9 s10"
+ALL="s0 s1 s2 s2b s3 s4 s5 s6 s7 s8 m1 m2 m2neg m3 s9 s10"
 case "${1:-}" in
   list|"") echo "Scenarios: $ALL"; exit 0 ;;
   *) if [[ " $ALL " == *" $1 "* ]]; then "$1"; else echo "Unknown scenario: $1" >&2; exit 1; fi ;;
