@@ -1,9 +1,12 @@
 {
-    "hash": "25a14e5a443fa9925c282cbc121d63ea",
-    "index_name": "lab_25a14e5a",
+    "hash": "e639243f0cea601164d3f41ecffdc0f8",
+    "index_name": "lab_e639243f",
     "item_type": "lab",
     "mapping": {
         "properties": {
+            "email": {
+                "type": "keyword"
+            },
             "institute": {
                 "type": "keyword"
             },
