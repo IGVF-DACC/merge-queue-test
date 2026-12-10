@@ -1,5 +1,6 @@
 {
     "properties": {
+        "email": "keyword",
         "institute": "keyword",
         "name": "keyword",
         "phone": "keyword"
