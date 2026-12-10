@@ -5,6 +5,7 @@
         "organism": "keyword"
     },
     "embedded": [
+        "award.pi",
         "award.title",
         "lab.institute",
         "lab.name"
