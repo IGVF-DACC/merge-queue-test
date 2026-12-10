@@ -5,6 +5,7 @@
     },
     "embedded": [
         "award.title",
+        "lab.institute",
         "lab.name"
     ]
 }
