@@ -1,5 +1,5 @@
-from mqdemo.greeting import greet
+from mqdemo.greeting import hello
 
 
 def test_greet_empty():
-    assert greet('') == 'Hello, !'
+    assert hello('') == 'Hello, !'
