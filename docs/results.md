@@ -1,6 +1,6 @@
 # Merge-queue demo results
 
-Tested 2026-12-09/10 in `IGVF-DACC/merge-queue-test` (CircleCI OAuth, "Only build pull requests" OFF), against igvfd's `merge-queue-plan.md` (branch `IGVF-3856-merge-queue`). Settings phases are in `docs/scenarios.md`.
+Tested 2026-12-09/10 in `IGVF-DACC/merge-queue-test` (CircleCI OAuth, "Only build pull requests" OFF), against igvfd's `merge-queue-plan.md` (branch `IGVF-3856-merge-queue`; its "Validation" section now cites these results). Settings phases are in `docs/scenarios.md`.
 
 ## Summary
 
@@ -15,8 +15,8 @@ Tested 2026-12-09/10 in `IGVF-DACC/merge-queue-test` (CircleCI OAuth, "Only buil
 1. `gh pr merge` can't queue a PR unless the repo allows auto-merge. Use the UI's "Merge when ready" or GraphQL `enqueuePullRequest`.
 2. Classic rule UI: the merge-queue settings appear only after the rule has been saved once with "Require merge queue" ticked.
 3. After a force-push, GitHub can take minutes to work out whether a PR is mergeable. A CLI enqueue in that window is refused, or dropped with `invalid_merge_commit` (S6, S7). Opening the PR page, or a REST `GET /pulls/N`, triggers the check.
-4. A PR that conflicts with, or fails behind, the PR ahead stays in the queue as `UNMERGEABLE` until the PR ahead lands, and only then is removed. Removal reasons appear only in GraphQL. An ejected PR's own checks stay green.
-5. Queue squash commits are titled from the PR's first commit message, not the PR title (S6).
+4. A PR that conflicts with, or fails behind, the PR ahead stays in the queue as `UNMERGEABLE` until the PR ahead lands, and only then is removed. Removal reasons are in GraphQL but not in the REST timeline (the web UI wasn't checked). An ejected PR's own checks stay green.
+5. ~~Queue squash commits are titled from the PR's first commit~~. **Corrected:** they follow the repo's normal squash-title setting (`COMMIT_OR_PR_TITLE`: commit title for a single-commit PR, PR title otherwise). #16's PR title happened to match its commit. This isn't specific to the queue.
 6. Flaky tests cost a full queue run per retry (S9: 3 tries), and at concurrency > 1 also rebuild the PRs behind them.
 7. S1 (the OAuth "Only build PRs" ON failure mode) was skipped as not applicable: "Only build pull requests" stays OFF for igvfd. So the igvfd plan's step 2 option (a) (keep it ON with a `gh-readonly-queue/.*` branch override) isn't needed. Keeping it OFF is enough, and S2 shows it works.
 
@@ -52,6 +52,6 @@ Tested 2026-12-09/10 in `IGVF-DACC/merge-queue-test` (CircleCI OAuth, "Only buil
 - Since a commit status is keyed by SHA + context, the `dev` push run on the queued SHA overwrites the queue run's statuses. The queue run is still listed under `/commits/<sha>/statuses`.
 - Classic rule UI: the merge-queue settings (method, concurrency, limits, timeout) **don't appear when the rule is first created**. Save it once with "Require merge queue" ticked, then edit the rule to set them. That's worth mentioning in igvfd's rollout steps.
 - `/branches/<b>/protection` doesn't show the merge-queue settings; read them with GraphQL `repository.mergeQueue(branch:"dev"){configuration{…}}`.
-- Removal reasons are only in GraphQL: `pullRequest(number:N){timelineItems(itemTypes:[REMOVED_FROM_MERGE_QUEUE_EVENT]){nodes{... on RemovedFromMergeQueueEvent{createdAt reason}}}}`. Seen: `failed_checks`, `merge_conflict`, `invalid_merge_commit`, `merged`. The REST timeline and the UI just say "removed".
-- Squash commit titles from the queue come from the PR's first commit, not its title: #16 landed as "S6: add test using greet()" though it now uses `hello()`. That's worth a look in igvfd if PR titles matter for its changelog.
+- Removal reasons are only in GraphQL: `pullRequest(number:N){timelineItems(itemTypes:[REMOVED_FROM_MERGE_QUEUE_EVENT]){nodes{... on RemovedFromMergeQueueEvent{createdAt reason}}}}`. Seen: `failed_checks`, `merge_conflict`, `invalid_merge_commit`, `merged`. The REST timeline just says "removed" (the web UI wasn't checked).
+- Squash commit titles from the queue follow the repo's `squash_merge_commit_title` setting (`COMMIT_OR_PR_TITLE` here), the same as a manual squash merge. An earlier note claimed they used the first commit; that was wrong.
 - **Mergeability after a force-push is computed lazily.** Through GraphQL / `gh pr view` it can stay `UNKNOWN` for minutes; the queue then refuses ("mergeability check has not yet completed") or drops the entry (`invalid_merge_commit`, S6). A REST `GET /repos/…/pulls/<N>` triggers the check right away. In the UI, opening the PR page does the same, so mostly CLI / bot users hit this.
