@@ -1,7 +1,8 @@
 {
     "properties": {
         "accession": "keyword",
-        "description": "text"
+        "description": "text",
+        "organism": "keyword"
     },
     "embedded": [
         "award.title",
