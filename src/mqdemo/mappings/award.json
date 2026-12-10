@@ -1,6 +1,6 @@
 {
-    "hash": "c81326660019cda5fc2dae82b61dc589",
-    "index_name": "award_c8132666",
+    "hash": "ca5de9352193654d7b1d145ae5e2432a",
+    "index_name": "award_ca5de935",
     "item_type": "award",
     "mapping": {
         "properties": {
@@ -8,7 +8,7 @@
                 "type": "keyword"
             },
             "pi": {
-                "type": "keyword"
+                "type": "text"
             },
             "title": {
                 "type": "text"
