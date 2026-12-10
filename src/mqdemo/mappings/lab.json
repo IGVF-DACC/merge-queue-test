@@ -1,6 +1,6 @@
 {
-    "hash": "e639243f0cea601164d3f41ecffdc0f8",
-    "index_name": "lab_e639243f",
+    "hash": "0285491c7011650087d5057332771405",
+    "index_name": "lab_0285491c",
     "item_type": "lab",
     "mapping": {
         "properties": {
@@ -8,7 +8,7 @@
                 "type": "keyword"
             },
             "institute": {
-                "type": "keyword"
+                "type": "text"
             },
             "name": {
                 "type": "keyword"
