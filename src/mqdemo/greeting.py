@@ -1,4 +1,4 @@
-import requests
+from collections import defaultdict
 
 
 def hello(name):
@@ -9,6 +9,8 @@ def hello_all(names):
     return [hello(name) for name in names]
 
 
-def remote_hello(names):
+def hello_count(names):
+    data = defaultdict(int)
     for name in names:
-        requests.get(f'https://hello.com/{name}')
+        data[name] += 1
+    return data
