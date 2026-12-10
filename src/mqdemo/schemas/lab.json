@@ -1,7 +1,8 @@
 {
     "properties": {
         "institute": "keyword",
-        "name": "keyword"
+        "name": "keyword",
+        "phone": "keyword"
     },
     "embedded": []
 }

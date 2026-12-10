@@ -1,6 +1,6 @@
 {
-    "hash": "617a2d728d0fb8746fa767e8a845e83f",
-    "index_name": "lab_617a2d72",
+    "hash": "25a14e5a443fa9925c282cbc121d63ea",
+    "index_name": "lab_25a14e5a",
     "item_type": "lab",
     "mapping": {
         "properties": {
@@ -8,6 +8,9 @@
                 "type": "keyword"
             },
             "name": {
+                "type": "keyword"
+            },
+            "phone": {
                 "type": "keyword"
             }
         }
