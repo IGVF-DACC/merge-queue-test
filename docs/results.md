@@ -4,9 +4,9 @@
 |---|---|---|---|---|---|---|
 | S0 | 2026-12-09 | P0 (as a **ruleset**, not a classic rule) | 3 / 0 / 2 (PR: s0-a, s0-b, s0-b after rebase; dev: one per merge) | ~4.5 min from PRs opened to both merged (PR CI ~1m50s each; the extra run after the rebase added ~2 min) | s0-a merged. s0-b went `BEHIND` and its merge was refused (`Repository rule violations found: 3 of 3 required status checks are expected`). Update-branch (rebase) → new SHA → full new CI run → merged. Linear history, 2 squash commits. | Yes: k+(k−1) = 3 PR runs for k=2, as the plan says. |
 | S1 | | P1 | | | | |
-| S2 | | P2 | | | | |
+| S2 | 2026-12-09 | P2 (ruleset) | 1 / 1 / 1 | ~3m15s from enqueue (00:10:43) to merged (00:13:56): ~20 s until the queue branch appeared, ~2m10s of CI, ~35 s from green to merge | Queue branch `gh-readonly-queue/dev/pr-4-6a1e50b…` appeared, all 3 statuses reported on its SHA `4fe039c`, `dev` moved forward by one squash commit **equal to that SHA** (parent = old `dev`), queue branch and head branch deleted. The `dev` push then started a 2nd CircleCI workflow on the same SHA, whose statuses replace the queue's. | Yes. Confirms the OAuth + "Only build PRs" OFF setup works with no config change, and the plan's line 43 point that the `dev` push run re-tests the exact queued SHA. |
 | S2b | | P2-strict | | | | |
-| S3 | | P2 | | | | |
+| S3 | 2026-12-09 | P2 (ruleset) | 1 / 1 / 1 | ~2m40s from enqueue to merged | PR #3 was opened before S2 and was 1 commit behind `dev` after S2 landed. With strict OFF it showed `CLEAN` (not `BEHIND`), was queued with no update (head SHA unchanged), was built on current `dev`, and landed as `21488f2` (= queue SHA). | Yes (plan's "behind `dev` but merges cleanly" row). |
 | S4 | | P2 | | | | |
 | S5 | | P2 | | | | |
 | S6 | | P2 | | | | |
@@ -24,3 +24,6 @@
 
 - P0 was applied as a repository ruleset (id 29151031, named `dev`), not a classic branch-protection rule, so `GET /branches/dev/protection` returns 404 and the rules show up only under `/rules/branches/dev`. Same behaviour for S0. igvfd uses a classic rule, so the merge-queue settings in later phases may sit in a different part of the UI.
 - Under a ruleset, refusing a behind PR gives the message "3 of 3 required status checks are expected" rather than "branch is out of date".
+- `gh pr merge <N> --squash` does **not** add a PR to the queue here. It prints "The merge strategy for dev is set by the merge queue" and then fails with "Auto merge is not allowed for this repository". Use the GraphQL `enqueuePullRequest` mutation (or the "Merge when ready" button). igvfd would need "Allow auto-merge" for `gh pr merge` to work, which the igvfd plan doesn't mention.
+- With strict OFF, a behind PR's `mergeStateStatus` is `CLEAN`; to see that it's behind, use `compare/dev...<branch>` (`behind_by`).
+- Since a commit status is keyed by SHA + context, the `dev` push run on the queued SHA overwrites the queue run's statuses. The queue run is still listed under `/commits/<sha>/statuses`.
