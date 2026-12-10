@@ -40,8 +40,12 @@ finish() {  # finish <branch> <title> <expected-outcome>
   local body
   body=$(printf '**Scenario branch:** `%s`\n\n**Expected:** %s\n\nSee docs/scenarios.md.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)' "$branch" "$expected")
   if (( OPEN_PR )) && gh auth status >/dev/null 2>&1; then
-    if gh pr view "$branch" --repo "$REPO" >/dev/null 2>&1; then
-      echo "PR for $branch already exists: $(gh pr view "$branch" --repo "$REPO" --json url -q .url)"
+    # Only an OPEN PR counts: merged/closed PRs for a re-used branch name must
+    # not stop a re-run from opening a fresh PR.
+    local open_url
+    open_url=$(gh pr list --repo "$REPO" --head "$branch" --state open --json url -q '.[0].url')
+    if [[ -n "$open_url" ]]; then
+      echo "PR for $branch already exists: $open_url"
     else
       gh pr create --repo "$REPO" --base dev --head "$branch" --title "$title" --body "$body"
     fi
