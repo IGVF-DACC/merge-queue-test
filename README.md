@@ -1,5 +1,5 @@
 # merge-queue-test
-Repo for testing merge queue
+Repo for testing merge queue (edited by s7-a)
 
 A sandbox that copies igvfd's `dev` workflow so we can try a GitHub merge queue before
 enabling it on igvfd. See [docs/scenarios.md](docs/scenarios.md).
