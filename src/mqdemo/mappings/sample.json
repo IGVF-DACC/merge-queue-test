@@ -1,6 +1,6 @@
 {
-    "hash": "0e6896bbb9bd62b63d477602d0e5b9c5",
-    "index_name": "sample_0e6896bb",
+    "hash": "fb0dab1845ac94f88003f4f115aadba0",
+    "index_name": "sample_fb0dab18",
     "item_type": "sample",
     "mapping": {
         "properties": {
@@ -22,7 +22,7 @@
                     "lab": {
                         "properties": {
                             "institute": {
-                                "type": "keyword"
+                                "type": "text"
                             },
                             "name": {
                                 "type": "keyword"
