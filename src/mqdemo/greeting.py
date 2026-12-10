@@ -1,6 +1,6 @@
-def greet(name):
+def hello(name):
     return f'Hello, {name}!'
 
 
-def greet_all(names):
-    return [greet(name) for name in names]
+def hello_all(names):
+    return [hello(name) for name in names]

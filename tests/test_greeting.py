@@ -1,9 +1,9 @@
-from mqdemo.greeting import greet, greet_all
+from mqdemo.greeting import hello, hello_all
 
 
 def test_greet():
-    assert greet('IGVF') == 'Hello, IGVF!'
+    assert hello('IGVF') == 'Hello, IGVF!'
 
 
-def test_greet_all():
-    assert greet_all(['a', 'b']) == ['Hello, a!', 'Hello, b!']
+def test_hello_all():
+    assert hello_all(['a', 'b']) == ['Hello, a!', 'Hello, b!']
